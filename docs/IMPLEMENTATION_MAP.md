@@ -18,6 +18,6 @@ The 22 supplied VidSpark screenshots remain preserved in this repository as immu
 
 ## Rollout controls
 
-`VITE_TIKORA_PROMOTE_ENABLED` defaults to `false`. Keep it disabled until the five migrations pass the disposable local Supabase replay and are applied through TIKORA's approved production migration reconciliation process. The main repository currently protects against an unsafe direct production migration push.
+`VITE_TIKORA_PROMOTE_ENABLED` defaults to `false` in the standalone `.env.example`. The integrated TIKORA Render service has the flag set to `true` after the five migrations were applied and recorded in hosted history as 20261229221122–20261229221140. The main repository's migration manifest has been reconciled to those versions. The standalone target must point to the same migrated Supabase project before enabling the flag.
 
 Dedicated Promotion Coin payment capture/webhooks and official external advertising integrations remain disabled. The app must not treat the existing LIVE gift coin balance as Promotion Coins, and must not claim that external ads have been delivered until a provider confirms delivery.

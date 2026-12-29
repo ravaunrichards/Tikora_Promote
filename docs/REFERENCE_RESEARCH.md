@@ -49,3 +49,22 @@ YouTube Promote provides a simplified ad campaign workflow with audience targeti
 - TikSpark Google Play: https://play.google.com/store/apps/details?id=com.tikspark.likes.followers
 - TikTok Promote: https://ads.tiktok.com/business/en/promote-101
 - YouTube Promote: https://support.google.com/youtube/answer/12199105?hl=en
+
+
+## Observations transcribed from the 22 supplied VidSpark screenshots
+
+The supplied screens show an Account Hub with community channel/bot links, Privacy Policy, Terms & Conditions, FAQ, Report a problem and Logout. The Boost Your Presence flow has Quick Order and Campaign modes, a coin balance indicator, a service picker, a target username or content URL, an order summary and a Top Up action.
+
+The Quick Order service picker includes Followers, Likes, Views, Comments, Shares, Saves and PK Battle. The visible example unit/cost combinations include:
+- Followers: 7,500 units for 37,500 coins (5 coins/unit).
+- Likes: 7,500 units for 30,000 coins (4 coins/unit).
+- Views: 7,500 units for 7,500 coins (1 coin/unit).
+- Comments: 7,500 units for 37,500 coins (5 coins/unit).
+- Shares: 7,500 units for 22,500 coins (3 coins/unit).
+- Saves: 7,500 units for 22,500 coins (3 coins/unit).
+- PK Battle: 7,500 units for 30,000 coins (4 coins/unit).
+- The screenshots also show a Spotlight campaign mix of 10,000 views, 2,000 likes and 500 saves for 19,500 coins, and a three-service mix of 7,500 views, 750 likes and 150 saves for 10,950 coins.
+
+These are screenshot observations, not recommended TIKORA rates or verified delivery outcomes. They describe incentivized engagement quantities on third-party social accounts. TIKORA must not copy these as guaranteed external followers/likes/views/comments or operate fake-engagement exchanges. Use the same clear service-picker, configurable package, target, coin-cost preview and explicit confirmation UX for legitimate TIKORA-native tasks and approved advertising budgets. Do not promise a fixed count of third-party actions.
+
+The supplied screenshots do not show a complete Promotion Coin recharge package catalogue with verified prices; therefore no recharge pack values were inferred from them. TIKORA package amounts and prices remain administrator-configurable until a payment provider is connected and the exact intended catalogue is approved.

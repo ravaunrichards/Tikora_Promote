@@ -46,7 +46,7 @@ The matching canonical manifest versions are maintained in the main TIKORA repos
 - External paid-ad delivery is not connected to TikTok/Google/Meta ad accounts. Orders are review requests, not claims of live advertising.
 - External incentivized follow/like/view/subscription exchanges are disabled unless the target platform's current policy expressly allows them.
 - Task and referral rewards require server-side administrator review.
-- The standalone Render service has not yet been provisioned; the repository is build-configured but a standalone production URL is not yet available.
+- The standalone Render service could not be provisioned because the connected Render Hobby tier is at its 25-service limit. The repository is independently buildable and CI passed, but it does not yet have its own production URL. No existing service was deleted or modified to free capacity. The standalone app uses the same Supabase project and credentials; because it is a separate browser origin, users may need to sign in again until a shared custom-domain session strategy is configured.
 
 ## Local development
 

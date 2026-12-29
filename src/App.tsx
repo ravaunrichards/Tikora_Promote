@@ -11,7 +11,8 @@ export default function App() {
   const [displayName, setDisplayName] = useState('')
   const [username, setUsername] = useState('')
   const [referralCode, setReferralCode] = useState(new URLSearchParams(window.location.search).get('ref')?.toUpperCase() ?? '')
-  const [creating, setCreating] = useState(false)
+  const [isSignup, setIsSignup] = useState(false)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [isAdmin, setIsAdmin] = useState(false)
 
@@ -43,9 +44,9 @@ export default function App() {
     event.preventDefault()
     if (!supabase) return
     setError('')
-    setCreating(true)
+    setBusy(true)
     try {
-      const result = creating
+      const result = isSignup
         ? await supabase.auth.signUp({
             email: email.trim(),
             password,
@@ -57,12 +58,12 @@ export default function App() {
           })
         : await supabase.auth.signInWithPassword({ email: email.trim(), password })
       if (result.error) throw result.error
-      if (creating && !result.data.session) {
+      if (isSignup && !result.data.session) {
         setError('Check your email to confirm your account, then sign in here.')
       } else if (result.data.session) setSession(result.data.session)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Authentication failed.')
-    } finally { setCreating(false) }
+    } finally { setBusy(false) }
   }
 
   async function signOut() {
@@ -77,12 +78,12 @@ export default function App() {
     <span className="eyebrow">CREATOR GROWTH NETWORK</span><h1>TIKORA PROMOTE</h1>
     <p>Sign in with your existing TIKORA account. No second identity or external social password is required.</p>
     <form onSubmit={authenticate} className="auth-form">
-      {creating && <><label>Display name<input required value={displayName} onChange={e=>setDisplayName(e.target.value)} /></label><label>TIKORA username<input required value={username} onChange={e=>setUsername(e.target.value)} /></label><label>Referral code (optional)<input value={referralCode} onChange={e=>setReferralCode(e.target.value.toUpperCase())} maxLength={16} /></label></>}
+      {isSignup && <><label>Display name<input required value={displayName} onChange={e=>setDisplayName(e.target.value)} /></label><label>TIKORA username<input required value={username} onChange={e=>setUsername(e.target.value)} /></label><label>Referral code (optional)<input value={referralCode} onChange={e=>setReferralCode(e.target.value.toUpperCase())} maxLength={16} /></label></>}
       <label>Email<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} /></label>
-      <label>Password<input type="password" required minLength={8} autoComplete={creating?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} /></label>
-      <button disabled={creating && !displayName.trim() || creating && !username.trim() || creating}>{creating?'Creating account…':'Continue'}</button>
+      <label>Password<input type="password" required minLength={8} autoComplete={isSignup?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} /></label>
+      <button disabled={busy || (isSignup && (!displayName.trim() || !username.trim()))}>{busy ? 'Working…' : isSignup ? 'Create account' : 'Continue'}</button>
     </form>
-    <button className="auth-toggle" type="button" onClick={()=>{setCreating(!creating);setError('')}}>{creating?'Already have a TIKORA account? Sign in':'New to TIKORA? Create account'}</button>
+    <button className="auth-toggle" type="button" onClick={()=>{setIsSignup(!isSignup);setError('')}}>{isSignup?'Already have a TIKORA account? Sign in':'New to TIKORA? Create account'}</button>
     {error && <p role="alert" className="auth-error">{error}</p>}
   </section></main>
   return <div className="standalone-shell"><header className="standalone-header"><a href="/" className="brand">TIKORA <b>PROMOTE</b></a><div><span>{session.user.email}</span><button onClick={()=>void signOut()}>Sign out</button></div></header><main className="standalone-main"><Promote posts={[]} session={session} isAdmin={isAdmin} onSignOut={()=>void signOut()} /></main>{error && <p className="global-error">{error}</p>}</div>

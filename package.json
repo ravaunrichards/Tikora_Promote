@@ -7,7 +7,10 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:tikora-standard": "node scripts/check-tikora-functional-standard.mjs",
+    "check:release-readiness": "node scripts/check-release-readiness.mjs",
+    "prebuild": "npm run check:tikora-standard"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
